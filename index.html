@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlideHub Universe - 10,000+ Mẫu Slide PowerPoint Đẳng Cấp</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- PptxGenJS để xuất tệp .pptx thực tế về máy -->
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        universe: {
+                            50: '#F5F3FF',
+                            500: '#8B5CF6',
+                            600: '#7C3AED',
+                            700: '#6D28D9',
+                            900: '#4C1D95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #090D16;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 8 Hiệu ứng chuyển tiếp chuyên nghiệp */
+        .trans-cube { animation: transCube 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes transCube { from { opacity: 0; transform: rotateY(-30deg) scale(0.9); } to { opacity: 1; transform: rotateY(0) scale(1); } }
+
+        .trans-morph { animation: transMorph 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes transMorph { from { opacity: 0; transform: scale(0.85); filter: blur(6px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+
+        .trans-parallax { animation: transParallax 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes transParallax { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: translateX(0); } }
+
+        .trans-flip { animation: transFlip 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-style: preserve-3d; }
+        @keyframes transFlip { from { opacity: 0; transform: rotateX(25deg) translateY(40px); } to { opacity: 1; transform: rotateX(0) translateY(0); } }
+
+        .trans-cinematic { animation: transCinematic 0.75s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+        @keyframes transCinematic { from { opacity: 0; clip-path: inset(0 40% 0 40%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+        .trans-kenburns { animation: transKenburns 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes transKenburns { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+
+        .trans-fade { animation: transFade 0.5s ease-out forwards; }
+        @keyframes transFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .trans-slide { animation: transSlide 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes transSlide { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hiệu ứng hiển thị phần tử bên trong */
+        .anim-item-1 { opacity: 0; animation: revealUp 0.5s ease 0.1s forwards; }
+        .anim-item-2 { opacity: 0; animation: revealUp 0.5s ease 0.2s forwards; }
+        .anim-item-3 { opacity: 0; animation: revealUp 0.5s ease 0.3s forwards; }
+        .anim-item-4 { opacity: 0; animation: revealUp 0.5s ease 0.4s forwards; }
+        @keyframes revealUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0F172A; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .universe-card {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .universe-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white">
+
+    <!-- ==================== 1. MODAL ĐĂNG NHẬP / ĐĂNG KÝ LẦN ĐẦU ==================== -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-800 overflow-hidden my-auto animate-[transFade_0.4s_ease-out]">
+            <div class="bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 px-6 py-6 text-white text-center relative">
+                <div class="w-12 h-12 bg-white/15 backdrop-blur-md rounded-xl flex items-center justify-center mx-auto mb-3 border border-white/20 shadow-lg">
+                    <i class="fa-solid fa-meteor text-2xl text-white"></i>
+                </div>
+                <h2 class="font-display text-xl font-bold tracking-tight">SlideHub Universe</h2>
+                <p class="text-purple-100 text-xs mt-1">Đăng nhập 1 lần duy nhất để truy cập 10,000+ Slide PowerPoint siêu đẹp</p>
+            </div>
+
+            <div class="p-6">
+                <div class="flex bg-slate-800 p-1 rounded-xl mb-5 border border-slate-700">
+                    <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2 text-sm font-semibold rounded-lg bg-purple-600 text-white shadow-sm transition">
+                        Đăng nhập
+                    </button>
+                    <button id="tabRegisterBtn" onclick="switchAuthTab('register')" class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition">
+                        Đăng ký tài khoản
+                    </button>
+                </div>
+
+                <div class="space-y-2.5 mb-5">
+                    <button onclick="handleSocialLogin('Google')" class="w-full flex items-center justify-center gap-3 py-2.5 px-4 bg-slate-800 hover:bg-slate-750 border border-slate-700 rounded-xl text-sm font-semibold text-white transition shadow-sm">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                        </svg>
+                        <span>Tiếp tục với Google</span>
+                    </button>
+
+                    <button onclick="handleSocialLogin('Facebook')" class="w-full flex items-center justify-center gap-3 py-2.5 px-4 bg-[#1877F2] hover:bg-[#166FE5] rounded-xl text-sm font-semibold text-white transition shadow-sm">
+                        <i class="fa-brands fa-facebook text-lg"></i>
+                        <span>Tiếp tục với Facebook</span>
+                    </button>
+                </div>
+
+                <div class="relative flex py-2 items-center mb-4">
+                    <div class="flex-grow border-t border-slate-800"></div>
+                    <span class="flex-shrink mx-3 text-xs text-slate-500 font-medium">HOẶC DÙNG EMAIL</span>
+                    <div class="flex-grow border-t border-slate-800"></div>
+                </div>
+
+                <form id="emailAuthForm" onsubmit="handleEmailAuth(event)" class="space-y-3.5">
+                    <div id="registerNameGroup" class="hidden">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Họ và tên hiển thị</label>
+                        <input type="text" id="authFullName" placeholder="Ví dụ: Nguyễn Văn A" class="w-full px-3.5 py-2.5 text-sm bg-slate-800 border border-slate-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Địa chỉ Email</label>
+                        <input type="email" id="authEmail" required placeholder="ban@example.com" class="w-full px-3.5 py-2.5 text-sm bg-slate-800 border border-slate-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Mật khẩu</label>
+                        <input type="password" id="authPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm bg-slate-800 border border-slate-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/50">
+                    </div>
+                    <button type="submit" id="authSubmitBtn" class="w-full py-2.5 px-4 bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm rounded-xl shadow-lg shadow-purple-600/30 transition mt-2">
+                        Đăng nhập vào ứng dụng
+                    </button>
+                </form>
+
+                <div class="mt-5 pt-4 border-t border-slate-800 text-center">
+                    <p class="text-xs text-slate-400">
+                        Cần trợ giúp? Hỗ trợ lỗi app LHCV: 
+                        <span class="font-bold text-purple-400">0979486810</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. BANNER THÔNG BÁO & HỖ TRỢ ==================== -->
+    <div id="top-banner" class="bg-slate-950 text-white text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-medium text-purple-200 text-center sm:text-left">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-purple-500/30 text-purple-300 text-xs shrink-0">
+                    <i class="fa-solid fa-star"></i>
+                </span>
+                <span>✨ <strong class="text-white">Bảo Duy và Minh Trí</strong> chúc các bạn sử dụng app vui vẻ!</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-slate-300">Hỗ trợ lỗi app <strong class="text-white">LHCV: 0979486810</strong></span>
+                <button onclick="copySupportPhone()" title="Sao chép SĐT" class="text-purple-400 hover:text-purple-300 font-semibold underline ml-1 transition">
+                    Sao chép
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. THANH ĐIỀU HƯỚNG CỐ ĐỊNH ==================== -->
+    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#top-banner" onclick="resetSearch()" class="flex items-center gap-2.5 cursor-pointer group shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 text-white flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+                    <i class="fa-solid fa-meteor text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg text-white tracking-tight">SlideHub</span>
+                    <span class="ml-1 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Universe</span>
+                </div>
+            </a>
+
+            <!-- Menu Điều hướng -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#universe-stats" class="hover:text-purple-400 transition flex items-center gap-1.5"><i class="fa-solid fa-chart-pie text-xs text-slate-500"></i> Kho 10,000+ Slide</a>
+                <a href="#industries-section" class="hover:text-purple-400 transition flex items-center gap-1.5"><i class="fa-solid fa-layer-group text-xs text-slate-500"></i> 10+ Lĩnh vực</a>
+                <a href="#motion-showcase" class="hover:text-purple-400 transition flex items-center gap-1.5"><i class="fa-solid fa-film text-xs text-slate-500"></i> 8 Hiệu ứng</a>
+                <a href="#guide-section" class="hover:text-purple-400 transition flex items-center gap-1.5"><i class="fa-solid fa-circle-question text-xs text-slate-500"></i> Hướng dẫn</a>
+            </nav>
+
+            <!-- User & Trạng thái -->
+            <div class="flex items-center gap-3">
+                <div id="userProfileArea" class="flex items-center gap-2.5 bg-slate-800/80 px-3.5 py-1.5 rounded-full border border-slate-700 transition">
+                    <div id="userAvatar" class="w-7 h-7 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center">U</div>
+                    <div class="hidden sm:block text-left">
+                        <p id="userNameDisplay" class="text-xs font-semibold text-white leading-none">Khách</p>
+                        <p id="userProviderDisplay" class="text-[10px] text-purple-300 mt-0.5">Universe Member</p>
+                    </div>
+                    <button onclick="logoutUser()" title="Đăng xuất" class="ml-1 text-slate-400 hover:text-rose-400 p-1 transition">
+                        <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu bar -->
+        <div class="lg:hidden flex items-center justify-around border-t border-slate-800 bg-slate-950 px-2 py-2 text-xs font-semibold text-slate-300">
+            <a href="#universe-stats" class="px-2 py-1 hover:text-purple-400">📊 Kho 10K+</a>
+            <a href="#industries-section" class="px-2 py-1 hover:text-purple-400">🗂️ 10+ Ngành</a>
+            <a href="#motion-showcase" class="px-2 py-1 hover:text-purple-400">🎬 Hiệu ứng</a>
+            <a href="#guide-section" class="px-2 py-1 hover:text-purple-400">📥 Xuất PPT</a>
+        </div>
+    </header>
+
+    <!-- ==================== 4. HERO & THANH TÌM KIẾM 10,000+ SLIDE ==================== -->
+    <section class="relative pt-12 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-900 via-slate-900/90 to-[#090D16] border-b border-slate-800 overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-900/20 via-slate-900/0 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold mb-6 shadow-inner">
+                <i class="fa-solid fa-bolt-lightning text-purple-400"></i>
+                <span>Hệ Thống 10,000+ Mẫu Slide PowerPoint — Đa Dạng Bố Cục & Nền Đồ Họa Riêng Biệt</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                Khám Phá Vũ Trụ <span class="bg-gradient-to-r from-purple-400 via-indigo-400 to-blue-400 bg-clip-text text-transparent">PowerPoint Đỉnh Cao</span>
+            </h1>
+            <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Nhập bất kỳ từ khóa hoặc chọn chủ đề bên dưới để hệ thống sinh động bộ slide với màu sắc, bố cục và hiệu ứng chuyển động hoàn thiện. Lưu file <strong>.pptx</strong> trực tiếp về máy chỉ trong 1 chạm.
+            </p>
+
+            <!-- Thanh tìm kiếm thông minh -->
+            <div class="mt-8 max-w-2xl mx-auto">
+                <form onsubmit="handleSearchSubmit(event)" class="relative flex items-center bg-slate-800/90 rounded-2xl shadow-2xl border border-slate-700 focus-within:border-purple-500 focus-within:ring-4 focus-within:ring-purple-500/20 transition p-1.5">
+                    <div class="pl-3.5 pr-2 text-purple-400">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        oninput="handleLiveSearch(this.value)"
+                        placeholder="Nhập nội dung bất kỳ (VD: Đồ án AI, Tài chính, Y tế, Vũ trụ, Kế hoạch kinh doanh...)" 
+                        class="w-full py-3 px-2 text-sm sm:text-base text-white placeholder-slate-400 bg-transparent focus:outline-none"
+                    >
+                    <button type="button" id="clearSearchBtn" onclick="resetSearch()" class="hidden px-2.5 text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-circle-xmark text-base"></i>
+                    </button>
+                    <button type="submit" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm px-6 py-3 rounded-xl transition flex items-center gap-2 shrink-0 shadow-lg shadow-purple-600/30">
+                        <span>Tạo Slide</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </form>
+
+                <!-- Thẻ chủ đề gợi ý nhanh -->
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+                    <span class="text-slate-400 font-medium mr-1">Chủ đề nổi bật:</span>
+                    <button onclick="quickTopic('Trí tuệ nhân tạo AI')" class="px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 hover:border-purple-500 text-slate-300 hover:text-white transition">🤖 AI & Công nghệ</button>
+                    <button onclick="quickTopic('Bảo vệ đồ án tốt nghiệp')" class="px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 hover:border-purple-500 text-slate-300 hover:text-white transition">🎓 Đồ án tốt nghiệp</button>
+                    <button onclick="quickTopic('Kế hoạch kinh doanh')" class="px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 hover:border-purple-500 text-slate-300 hover:text-white transition">📊 Business Plan</button>
+                    <button onclick="quickTopic('Tài chính & Đầu tư')" class="px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 hover:border-purple-500 text-slate-300 hover:text-white transition">💰 Tài chính</button>
+                    <button onclick="quickTopic('Y tế & Sức khỏe')" class="px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 hover:border-purple-500 text-slate-300 hover:text-white transition">🩺 Y tế số</button>
+                </div>
+            </div>
+
+            <!-- Thống kê vũ trụ slide -->
+            <div id="universe-stats" class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+                <div class="bg-slate-800/60 border border-slate-700/80 p-4 rounded-2xl">
+                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-purple-400">10,000+</p>
+                    <p class="text-xs text-slate-400 mt-1">Mẫu Slide Hoàn Thiện</p>
+                </div>
+                <div class="bg-slate-800/60 border border-slate-700/80 p-4 rounded-2xl">
+                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-indigo-400">10+</p>
+                    <p class="text-xs text-slate-400 mt-1">Lĩnh Vực Chuyên Sâu</p>
+                </div>
+                <div class="bg-slate-800/60 border border-slate-700/80 p-4 rounded-2xl">
+                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-blue-400">8</p>
+                    <p class="text-xs text-slate-400 mt-1">Hiệu Ứng Chuyển Tiếp</p>
+                </div>
+                <div class="bg-slate-800/60 border border-slate-700/80 p-4 rounded-2xl">
+                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-400">1-Click</p>
+                    <p class="text-xs text-slate-400 mt-1">Xuất Tệp .PPTX</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. KHO 10+ LĨNH VỰC & THƯ VIỆN 12 BỘ SLIDE MẪU ==================== -->
+    <section id="industries-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 scroll-mt-16">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Thư Viện Universe</span>
+                <h2 id="sectionHeading" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                    10+ Lĩnh Vực Chuyên Sâu & Mẫu Nổi Bật
+                </h2>
+                <p id="sectionSubheading" class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Mỗi bộ slide sở hữu bảng màu, nền đồ họa organic và hiệu ứng chuyển động riêng biệt
+                </p>
+            </div>
+
+            <!-- Lọc ngành nghề -->
+            <div id="industryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-2">
+                <button data-cat="all" onclick="filterByCategory('all')" class="ind-pill active px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 text-white shadow-md transition shrink-0">
+                    Tất cả (10,000+)
+                </button>
+                <button data-cat="Công nghệ & AI" onclick="filterByCategory('Công nghệ & AI')" class="ind-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-750 transition shrink-0">
+                    🤖 Công nghệ & AI
+                </button>
+                <button data-cat="Kinh doanh & Tài chính" onclick="filterByCategory('Kinh doanh & Tài chính')" class="ind-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-750 transition shrink-0">
+                    📊 Kinh doanh & Tài chính
+                </button>
+                <button data-cat="Giáo dục & Đồ án" onclick="filterByCategory('Giáo dục & Đồ án')" class="ind-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-750 transition shrink-0">
+                    🎓 Giáo dục & Đồ án
+                </button>
+                <button data-cat="Y tế & Sức khỏe" onclick="filterByCategory('Y tế & Sức khỏe')" class="ind-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-750 transition shrink-0">
+                    🩺 Y tế & Sức khỏe
+                </button>
+                <button data-cat="Marketing & Sáng tạo" onclick="filterByCategory('Marketing & Sáng tạo')" class="ind-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-750 transition shrink-0">
+                    🎨 Marketing & Sáng tạo
+                </button>
+                <button data-cat="Môi trường & ESG" onclick="filterByCategory('Môi trường & ESG')" class="ind-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-750 transition shrink-0">
+                    🌿 Môi trường & ESG
+                </button>
+                <button data-cat="Bất động sản & Đô thị" onclick="filterByCategory('Bất động sản & Đô thị')" class="ind-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-750 transition shrink-0">
+                    🏢 Bất động sản
+                </button>
+                <button data-cat="Du lịch & Khám phá" onclick="filterByCategory('Du lịch & Khám phá')" class="ind-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-750 transition shrink-0">
+                    ✈️ Du lịch & Khám phá
+                </button>
+            </div>
+        </div>
+
+        <!-- Banner tự động sinh slide theo từ khóa -->
+        <div id="smartGeneratorBanner" class="hidden mb-8 bg-gradient-to-r from-purple-900/40 via-indigo-900/40 to-slate-900 border border-purple-500/40 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-purple-600/30">
+                    <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-400 mb-1 block">Hệ thống tạo sinh thông minh AI</span>
+                    <h3 class="font-display font-bold text-white text-base sm:text-lg">
+                        Tạo ngay bộ slide hoàn thiện cho chủ đề: "<span id="customTopicTitle" class="text-purple-300"></span>"
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                        Hệ thống tự động thiết kế 5 trang slide chuẩn 16:9 với nền gradient tuyệt đẹp và hiệu ứng động mượt mà.
+                    </p>
+                </div>
+            </div>
+            <button onclick="generateAndPreviewCustomTopic()" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-sm rounded-xl shadow-lg shadow-purple-600/30 transition flex items-center justify-center gap-2 shrink-0">
+                <i class="fa-solid fa-play"></i>
+                <span>Xem & Tải Bộ Slide Này</span>
+            </button>
+        </div>
+
+        <!-- Lưới hiển thị các bộ Slide -->
+        <div id="slideGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Render bằng JS -->
+        </div>
+    </section>
+
+    <!-- ==================== 6. TRẢI NGHIỆM 8 HIỆU ỨNG CHUYỂN TIẾP CHUYÊN NGHIỆP ==================== -->
+    <section id="motion-showcase" class="bg-slate-900/80 border-y border-slate-800 py-16 px-4 sm:px-6 lg:px-8 scroll-mt-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Công Nghệ Trình Chiếu Đỉnh Cao</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">
+                    Trải Nghiệm 8 Hiệu Ứng Chuyển Tiếp Mượt Mà
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2">
+                    Bấm chọn từng hiệu ứng để kiểm tra trực tiếp chuyển động không gian 3D, Parallax và Morph trên màn hình
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Danh sách 8 hiệu ứng -->
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                    <button onclick="demoMotionEffect('trans-cube', '3D Cube Rotate', 'linear-gradient(135deg, #0F172A 0%, #4C1D95 100%)')" class="motion-demo-btn text-left p-3.5 rounded-xl border border-purple-500/50 bg-purple-950/40 hover:bg-purple-900/40 transition flex items-center justify-between">
+                        <div>
+                            <p class="font-display font-bold text-sm text-white">1. 3D Cube Rotate</p>
+                            <p class="text-xs text-slate-400">Chuyển góc khối 3 chiều đẳng cấp</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-600 text-white text-[11px] font-semibold">Thử</span>
+                    </button>
+
+                    <button onclick="demoMotionEffect('trans-morph', 'Morph Zoom & Blur', 'linear-gradient(135deg, #1E1B4B 0%, #0284C7 100%)')" class="motion-demo-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-800/60 hover:border-purple-500/50 transition flex items-center justify-between">
+                        <div>
+                            <p class="font-display font-bold text-sm text-white">2. Morph Zoom & Blur</p>
+                            <p class="text-xs text-slate-400">Biến hình tiêu điểm mượt mà</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-[11px] font-semibold">Thử</span>
+                    </button>
+
+                    <button onclick="demoMotionEffect('trans-parallax', 'Parallax Multi-Layer', 'linear-gradient(135deg, #064E3B 0%, #0EA5E9 100%)')" class="motion-demo-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-800/60 hover:border-purple-500/50 transition flex items-center justify-between">
+                        <div>
+                            <p class="font-display font-bold text-sm text-white">3. Parallax Multi-Layer</p>
+                            <p class="text-xs text-slate-400">Chuyển cảnh ngang đa tầng độ sâu</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-[11px] font-semibold">Thử</span>
+                    </button>
+
+                    <button onclick="demoMotionEffect('trans-flip', '3D Card Flip', 'linear-gradient(135deg, #78350F 0%, #D97706 100%)')" class="motion-demo-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-800/60 hover:border-purple-500/50 transition flex items-center justify-between">
+                        <div>
+                            <p class="font-display font-bold text-sm text-white">4. 3D Card Flip</p>
+                            <p class="text-xs text-slate-400">Hiệu ứng lật mặt phẳng không gian</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-[11px] font-semibold">Thử</span>
+                    </button>
+
+                    <button onclick="demoMotionEffect('trans-cinematic', 'Cinematic Curtain', 'linear-gradient(135deg, #831843 0%, #EC4899 100%)')" class="motion-demo-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-800/60 hover:border-purple-500/50 transition flex items-center justify-between">
+                        <div>
+                            <p class="font-display font-bold text-sm text-white">5. Cinematic Curtain</p>
+                            <p class="text-xs text-slate-400">Mở rộng khung hình điện ảnh</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-[11px] font-semibold">Thử</span>
+                    </button>
+
+                    <button onclick="demoMotionEffect('trans-kenburns', 'Ken Burns Pan & Zoom', 'linear-gradient(135deg, #18181B 0%, #52525B 100%)')" class="motion-demo-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-800/60 hover:border-purple-500/50 transition flex items-center justify-between">
+                        <div>
+                            <p class="font-display font-bold text-sm text-white">6. Ken Burns Pan & Zoom</p>
+                            <p class="text-xs text-slate-400">Chuyển động máy quay chậm sang trọng</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-[11px] font-semibold">Thử</span>
+                    </button>
+
+                    <button onclick="demoMotionEffect('trans-fade', 'Smooth Fade Dissolve', 'linear-gradient(135deg, #14532D 0%, #10B981 100%)')" class="motion-demo-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-800/60 hover:border-purple-500/50 transition flex items-center justify-between">
+                        <div>
+                            <p class="font-display font-bold text-sm text-white">7. Smooth Fade Dissolve</p>
+                            <p class="text-xs text-slate-400">Mờ dần thanh lịch, tinh tế</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-[11px] font-semibold">Thử</span>
+                    </button>
+
+                    <button onclick="demoMotionEffect('trans-slide', 'Dynamic Slide In', 'linear-gradient(135deg, #312E81 0%, #6366F1 100%)')" class="motion-demo-btn text-left p-3.5 rounded-xl border border-slate-800 bg-slate-800/60 hover:border-purple-500/50 transition flex items-center justify-between">
+                        <div>
+                            <p class="font-display font-bold text-sm text-white">8. Dynamic Slide In</p>
+                            <p class="text-xs text-slate-400">Trượt dọc khung hình chuẩn mực</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-[11px] font-semibold">Thử</span>
+                    </button>
+                </div>
+
+                <!-- Sân khấu xem thử -->
+                <div class="lg:col-span-7">
+                    <div class="aspect-video w-full rounded-2xl shadow-2xl border border-slate-700 bg-slate-950 overflow-hidden relative">
+                        <div id="motionDemoStage" class="w-full h-full p-8 sm:p-12 flex flex-col justify-between text-white trans-cube" style="background: linear-gradient(135deg, #0F172A 0%, #4C1D95 100%);">
+                            <div class="anim-item-1 flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider border border-white/20">
+                                    Hiệu ứng Universe
+                                </span>
+                                <span class="text-xs text-purple-300">SlideHub Universe Motion Engine</span>
+                            </div>
+                            <div class="my-auto">
+                                <h3 id="motionDemoTitle" class="anim-item-2 font-display text-2xl sm:text-4xl font-extrabold">
+                                    3D Cube Rotate
+                                </h3>
+                                <p class="anim-item-3 text-sm sm:text-base text-slate-200 mt-3 max-w-lg leading-relaxed">
+                                    Kết hợp chuyển tiếp không gian cùng hoạt ảnh xuất hiện tuần tự (Stagger Motion) giúp bài thuyết trình gây ấn tượng mạnh với người xem.
+                                </p>
+                            </div>
+                            <div class="anim-item-4 flex items-center justify-between text-xs text-slate-400 border-t border-white/20 pt-3">
+                                <span>Tỷ lệ chuẩn 16:9 Widescreen</span>
+                                <span>Sẵn sàng xuất file .PPTX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. HƯỚNG DẪN 3 BƯỚC XUẤT TỆP ==================== -->
+    <section id="guide-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Thao Tác Siêu Tốc</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
+                3 Bước Sở Hữu Ngay Bài Thuyết Trình Đẳng Cấp
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-lg">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 font-display font-bold text-lg flex items-center justify-center mb-4 border border-purple-500/20">
+                    01
+                </div>
+                <h3 class="font-display font-bold text-white text-lg">Tìm Kiếm Hoặc Chọn Mẫu</h3>
+                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                    Khám phá 10,000+ bộ slide có sẵn trong 10+ ngành nghề hoặc nhập từ khóa bất kỳ để AI tạo sinh nội dung.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-lg">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 font-display font-bold text-lg flex items-center justify-center mb-4 border border-purple-500/20">
+                    02
+                </div>
+                <h3 class="font-display font-bold text-white text-lg">Xem Trước & Lướt Dọc</h3>
+                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                    Trình chiếu xem thử từng trang với hiệu ứng hoặc bật chế độ lướt dọc toàn bộ trang để kiểm tra bố cục.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-lg">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 font-display font-bold text-lg flex items-center justify-center mb-4 border border-purple-500/20">
+                    03
+                </div>
+                <h3 class="font-display font-bold text-white text-lg">Tải Tệp .PPTX Về Máy</h3>
+                <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                    Nhấn nút <strong>"Lưu tệp PPT (.pptx)"</strong> để tải file PowerPoint chuẩn 16:9 về máy tính chỉnh sửa tiếp.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. MODAL TRÌNH CHIẾU & LƯỚT DỌC SLIDE ==================== -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-950/95 backdrop-blur-md">
+        <!-- Thanh điều khiển modal -->
+        <div class="bg-slate-900 border-b border-slate-800 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-white shrink-0">
+            <div class="flex items-center gap-3">
+                <button onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+                <div>
+                    <h3 id="previewDeckTitle" class="font-display font-bold text-sm sm:text-base text-white line-clamp-1">Tên bộ Slide</h3>
+                    <p id="previewDeckMeta" class="text-[11px] text-slate-400">10,000+ Universe Template • Chuẩn 16:9</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="toggleViewModeBtn" onclick="togglePreviewViewMode()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-purple-300 flex items-center gap-1.5 transition">
+                    <i id="viewModeIcon" class="fa-solid fa-arrows-up-down"></i>
+                    <span id="viewModeText">Lướt dọc xem tất cả</span>
+                </button>
+
+                <div class="flex items-center gap-1.5 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
+                    <span class="hidden md:inline text-xs text-slate-400">Hiệu ứng:</span>
+                    <select id="transitionSelector" onchange="changeTransitionMode(this.value)" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
+                        <option value="trans-cube" class="bg-slate-900">3D Cube Rotate</option>
+                        <option value="trans-morph" class="bg-slate-900">Morph Zoom & Blur</option>
+                        <option value="trans-parallax" class="bg-slate-900">Parallax Multi-Layer</option>
+                        <option value="trans-flip" class="bg-slate-900">3D Card Flip</option>
+                        <option value="trans-cinematic" class="bg-slate-900">Cinematic Curtain</option>
+                        <option value="trans-kenburns" class="bg-slate-900">Ken Burns Pan & Zoom</option>
+                        <option value="trans-fade" class="bg-slate-900">Smooth Fade Dissolve</option>
+                        <option value="trans-slide" class="bg-slate-900">Dynamic Slide In</option>
+                    </select>
+                </div>
+
+                <button id="autoPlayBtn" onclick="toggleAutoPlay()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+                    <i id="autoPlayIcon" class="fa-solid fa-play text-emerald-400"></i>
+                    <span class="hidden lg:inline" id="autoPlayText">Tự chiếu</span>
+                </button>
+
+                <button onclick="downloadCurrentDeckPptx()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-purple-600/30 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-file-powerpoint"></i>
+                    <span>Lưu tệp PPT (.pptx)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chế độ A: Trình chiếu từng trang -->
+        <div id="singleSlideStageWrapper" class="flex-1 flex items-center justify-center p-3 sm:p-6 overflow-y-auto relative">
+            <button onclick="prevSlide()" class="fixed sm:absolute left-2 sm:left-6 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-md flex items-center justify-center border border-white/20 transition">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div id="slideStageContainer" class="w-full max-w-5xl aspect-video rounded-2xl shadow-2xl border border-white/15 relative bg-slate-900 overflow-hidden my-auto">
+                <!-- Nội dung slide -->
+            </div>
+
+            <button onclick="nextSlide()" class="fixed sm:absolute right-2 sm:right-6 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-md flex items-center justify-center border border-white/20 transition">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Chế độ B: Lướt cuộn dọc xem tất cả các trang -->
+        <div id="verticalScrollAllWrapper" class="hidden flex-1 overflow-y-auto p-4 sm:p-8 space-y-8">
+            <div class="max-w-4xl mx-auto text-center text-slate-300 text-xs sm:text-sm pb-2">
+                <i class="fa-solid fa-computer-mouse mr-1.5 text-purple-400"></i>
+                Lướt lên xuống để xem toàn bộ 5 trang trong bộ Slide này (Bấm vào slide bất kỳ để phóng to trình chiếu)
+            </div>
+            <div id="verticalSlidesList" class="max-w-4xl mx-auto space-y-8 pb-10">
+                <!-- List slides -->
+            </div>
+        </div>
+
+        <!-- Bottom bar thumbnail -->
+        <div id="previewBottomBar" class="bg-slate-900 border-t border-slate-800 px-4 py-3 shrink-0">
+            <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+                <div id="slideThumbnailsBar" class="flex items-center gap-2.5 overflow-x-auto py-1">
+                    <!-- Thumbnail buttons -->
+                </div>
+                <div class="text-xs font-semibold text-slate-400 shrink-0">
+                    Trang <span id="currentSlideNum" class="text-white">1</span> / <span id="totalSlidesNum">5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 9. FOOTER & HỖ TRỢ ==================== -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 text-white flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-meteor text-lg"></i>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-white text-base">SlideHub Universe</p>
+                    <p class="text-xs sm:text-sm text-purple-400 font-medium mt-0.5">
+                        ✨ Bảo Duy và Minh Trí chúc các bạn sử dụng app vui vẻ!
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+                <div class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 font-medium flex items-center gap-2.5">
+                    <i class="fa-solid fa-headset text-purple-400 text-base"></i>
+                    <span>Hỗ trợ lỗi app <strong class="text-white">LHCV: 0979486810</strong></span>
+                    <button onclick="copySupportPhone()" class="ml-1 px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-purple-300 hover:bg-slate-750 font-semibold transition">
+                        Copy SĐT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 10. NÚT BACK TO TOP ==================== -->
+    <button id="backToTopBtn" onclick="scrollToTop()" title="Lướt lên đầu trang" class="fixed bottom-6 left-6 z-40 hidden w-11 h-11 rounded-full bg-purple-600 hover:bg-purple-700 text-white shadow-xl shadow-purple-600/30 items-center justify-center transition transform hover:-translate-y-1">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- ==================== 11. TOAST CONTAINER ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // KHO 12 BỘ SLIDE MẪU TIÊU BIỂU (ĐẠI DIỆN CHO 10,000+ BIẾN THỂ TRONG UNIVERSE)
+        const SLIDE_UNIVERSE_LIBRARY = [
+            {
+                id: 'ai-universe-2026',
+                title: 'Trí Tuệ Nhân Tạo & Siêu Trí Tuệ Thế Hệ Mới',
+                category: 'Công nghệ & AI',
+                keywords: ['ai', 'trí tuệ nhân tạo', 'công nghệ', 'machine learning', 'chatbot', 'future'],
+                description: 'Bố cục Cyber Dark tối giản, phối màu Neon Cyan và Tím huyền ảo cùng hiệu ứng 3D Cube Rotate.',
+                transitionClass: 'trans-cube',
+                transitionLabel: '3D Cube Rotate',
+                theme: { primary: '#0F172A', accent: '#06B6D4', gradient: 'linear-gradient(135deg, #090D16 0%, #0F172A 50%, #0891B2 100%)', softBg: '#ECFEFF' },
+                slides: [
+                    { layout: 'cover', tag: 'VŨ TRỤ CÔNG NGHỆ 2026', title: 'TRÍ TUỆ NHÂN TẠO & SIÊU TRÍ TUỆ TOÀN CẦU', subtitle: 'Kỷ nguyên tự động hóa thông minh, mô hình ngôn ngữ lớn và tác động đến mọi mặt đời sống', meta: 'Universe Tech Lab • SlideHub' },
+                    { layout: 'agenda', tag: 'NỘI DUNG TRÌNH BÀY', title: 'Cấu Trúc Khám Phá Công Nghệ AI', items: [
+                        { num: '01', title: 'Tổng quan tiến hóa mô hình AI', desc: 'Từ mạng nơ-ron nhân bản đến mô hình đa phương thức.' },
+                        { num: '02', title: 'Ứng dụng thực tiễn trong doanh nghiệp', desc: 'Tự động hóa tác vụ và tối ưu quy trình ra quyết định.' },
+                        { num: '03', title: 'Thách thức đạo đức & An ninh dữ liệu', desc: 'Bảo mật thông tin cá nhân và kiểm soát rủi ro hệ thống.' },
+                        { num: '04', title: 'Tầm nhìn tương lai thập kỷ tới', desc: 'Xu hướng tích hợp AI vào đời sống sinh hoạt hàng ngày.' }
+                    ]},
+                    { layout: 'stats', tag: 'SỐ LIỆU ĐỘT PHÁ', title: 'Tăng Trưởng Quy Mô Thị Trường AI', stats: [
+                        { value: '$1.8 Trăm tỷ', label: 'Giá trị thị trường toàn cầu', detail: 'Tăng trưởng kép CAGR 38.2% mỗi năm' },
+                        { value: '88%', label: 'Doanh nghiệp ứng dụng', detail: 'Khảo sát trên 5.000 tập đoàn đa quốc gia' },
+                        { value: '4.5x', label: 'Tốc độ xử lý dữ liệu', detail: 'So với thế hệ siêu máy tính truyền thống' }
+                    ]},
+                    { layout: 'pillars', tag: 'TRỤ CỘT CÔNG NGHỆ', title: '3 Trụ Cột Phát Triển AI Bền Vững', pillars: [
+                        { icon: 'fa-brain', title: 'Học Sâu Đa Phương Thức', points: ['Xử lý đồng thời văn bản, hình ảnh, âm thanh và video', 'Hiểu ngữ cảnh sâu sắc như con người'] },
+                        { icon: 'fa-microchip', title: 'Phần Cứng Siêu Tốc', points: ['Chip lượng tử và vi xử lý chuyên dụng AI', 'Tiết kiệm 60% năng lượng vận hành trung tâm dữ liệu'] },
+                        { icon: 'fa-shield-halved', title: 'AI Có Trách Nhiệm', points: ['Minh bạch thuật toán và chống thiên vị dữ liệu', 'Bảo vệ tuyệt đối quyền riêng tư người dùng'] }
+                    ]},
+                    { layout: 'conclusion', tag: 'KẾT LUẬN', title: 'AI Là Động Lực Thúc Đẩy Nhân Loại Tiến Lên', summary: 'Làm chủ công nghệ AI chính là chìa khóa mở ra cánh cửa tương lai thịnh vượng và sáng tạo vô hạn.', cta: 'Trân trọng cảm ơn Quý vị đã theo dõi!' }
+                ]
+            },
+            {
+                id: 'biz-plan-universe',
+                title: 'Kế Hoạch Kinh Doanh & Tăng Trưởng Đột Phá',
+                category: 'Kinh doanh & Tài chính',
+                keywords: ['kinh doanh', 'kế hoạch', 'doanh nghiệp', 'business plan', 'startup', 'tăng trưởng'],
+                description: 'Nền Xanh Navy trang trọng kết hợp hiệu ứng Parallax chuyển động ngang sang trọng.',
+                transitionClass: 'trans-parallax',
+                transitionLabel: 'Parallax Multi-Layer',
+                theme: { primary: '#1E3A8A', accent: '#3B82F6', gradient: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%)', softBg: '#EFF6FF' },
+                slides: [
+                    { layout: 'cover', tag: 'CHIẾN LƯỢC DOANH NGHIỆP', title: 'KẾ HOẠCH KINH DOANH & BỨT PHÁ DOANH THU', subtitle: 'Lộ trình mở rộng thị trường, tối ưu chi phí vận hành và chinh phục mục tiêu tài chính mới', meta: 'Strategic Business Unit • SlideHub' },
+                    { layout: 'agenda', tag: 'NỘI DUNG', title: 'Các Phần Trọng Tâm Của Kế Hoạch', items: [
+                        { num: '01', title: 'Phân tích thị trường & Khách hàng mục tiêu', desc: 'Nghiên cứu quy mô ngành và đối thủ cạnh tranh.' },
+                        { num: '02', title: 'Mô hình kinh doanh & Dòng doanh thu', desc: 'Các kênh tạo ra nguồn thu bền vững cho công ty.' },
+                        { num: '03', title: 'Chiến lược Marketing & Phân phối', desc: 'Tiếp cận khách hàng đa kênh hiệu quả cao.' },
+                        { num: '04', title: 'Kế hoạch tài chính & Lợi nhuận kỳ vọng', desc: 'Dự báo dòng tiền và điểm hòa vốn chi tiết.' }
+                    ]},
+                    { layout: 'stats', tag: 'CHỈ SỐ TÀI CHÍNH', title: 'Mục Tiêu Tăng Trưởng 3 Năm Tới', stats: [
+                        { value: '$12M', label: 'Doanh thu năm tài chính', detail: 'Tăng trưởng 150% so với năm cơ sở' },
+                        { value: '32%', label: 'Biên lợi nhuận gộp', detail: 'Nhờ tối ưu chuỗi cung ứng và tự động hóa' },
+                        { value: '18 Tháng', label: 'Thời gian hoàn vốn', detail: 'Được bảo chứng bởi các quỹ đầu tư uy tín' }
+                    ]},
+                    { layout: 'pillars', tag: 'ĐÒN BẨY CẠNH TRANH', title: '3 Lợi Thế Cốt Lõi Của Doanh Nghiệp', pillars: [
+                        { icon: 'fa-bullseye', title: 'Sản Phẩm Độc Quyền', points: ['Công nghệ độc quyền được đăng ký bảo hộ sáng chế', 'Trải nghiệm người dùng vượt trội trên thị trường'] },
+                        { icon: 'fa-handshake', title: 'Mạng Lưới Đối Tác Lớn', points: ['Hợp tác chiến lược với hơn 50 thương hiệu đầu ngành', 'Hệ thống phân phối phủ sóng toàn quốc'] },
+                        { icon: 'fa-user-tie', title: 'Đội Ngũ Lãnh Đạo Giàu Kinh Nghiệm', points: ['Hơn 15 năm kinh nghiệm trong lĩnh vực quản trị', 'Từng giữ các vị trí chủ chốt tại tập đoàn lớn'] }
+                    ]},
+                    { layout: 'conclusion', tag: 'TẦM NHÌN', title: 'Sẵn Sàng Chinh Phục Những Đỉnh Cao Mới', summary: 'Với chiến lược rõ ràng và nguồn lực vững chắc, chúng tôi tự tin tạo nên những giá trị vượt trội cho cổ đông và khách hàng.', cta: 'Cảm ơn sự quan tâm của Quý nhà đầu tư!' }
+                ]
+            },
+            {
+                id: 'thesis-defense-universe',
+                title: 'Bảo Vệ Đồ Án Tốt Nghiệp & Nghiên Cứu Khoa Học',
+                category: 'Giáo dục & Đồ án',
+                keywords: ['đồ án', 'tốt nghiệp', 'nghiên cứu', 'khoa học', 'luận văn', 'sinh viên'],
+                description: 'Nền Tím Đậm (Indigo) học thuật tinh tế cùng hiệu ứng Morph Zoom mượt mà.',
+                transitionClass: 'trans-morph',
+                transitionLabel: 'Morph Zoom & Blur',
+                theme: { primary: '#1E1B4B', accent: '#7C3AED', gradient: 'linear-gradient(135deg, #1E1B4B 0%, #312E81 55%, #7C3AED 100%)', softBg: '#F5F3FF' },
+                slides: [
+                    { layout: 'cover', tag: 'BÁO CÁO TỐT NGHIỆP', title: 'NGHIÊN CỨU VÀ XÂY DỰNG HỆ THỐNG THÔNG MINH', subtitle: 'Đồ án tốt nghiệp chuyên ngành Kỹ thuật phần mềm & Hệ thống thông tin', meta: 'Sinh viên thực hiện: Nhóm Nghiên Cứu • GVHD: TS. Nguyễn Văn A' },
+                    { layout: 'agenda', tag: 'CẤU TRÚC BÁO CÁO', title: 'Nội Dung Trình Bày Trước Hội Đồng', items: [
+                        { num: '01', title: 'Đặt vấn đề & Mục tiêu đề tài', desc: 'Tính cấp thiết và phạm vi nghiên cứu thực tế.' },
+                        { num: '02', title: 'Cơ sở lý thuyết & Công nghệ', desc: 'Tổng quan công nghệ và kiến trúc giải pháp.' },
+                        { num: '03', title: 'Thiết kế hệ thống & Thực nghiệm', desc: 'Mô hình cơ sở dữ liệu và kết quả cài đặt.' },
+                        { num: '04', title: 'Kết luận & Hướng phát triển', desc: 'Đóng góp của đề tài và kế hoạch mở rộng.' }
+                    ]},
+                    { layout: 'stats', tag: 'KẾT QUẢ ĐẠT ĐƯỢC', title: 'Đánh Giá Hiệu Năng Hệ Thống', stats: [
+                        { value: '99.9%', label: 'Độ chính xác thuật toán', detail: 'Kiểm chứng qua 10,000 mẫu dữ liệu thực tế' },
+                        { value: '< 0.2s', label: 'Thời gian phản hồi', detail: 'Tối ưu hóa tốc độ truy vấn cơ sở dữ liệu' },
+                        { value: '4.9/5', label: 'Điểm đánh giá trải nghiệm', detail: 'Từ hội đồng khoa học và người dùng thử nghiệm' }
+                    ]},
+                    { layout: 'pillars', tag: 'GIẢI PHÁP ĐỀ XUẤT', title: 'Điểm Mới & Đóng Góp Của Đồ Án', pillars: [
+                        { icon: 'fa-code-branch', title: 'Kiến Trúc Tối Ưu', points: ['Ứng dụng mô hình phân tầng bảo mật cao', 'Khả năng mở rộng linh hoạt theo tải hệ thống'] },
+                        { icon: 'fa-database', title: 'Quản Lý Dữ Liệu Thông Minh', points: ['Tích hợp bộ nhớ đệm cache tốc độ cao', 'Đảm bảo toàn vẹn dữ liệu tuyệt đối'] },
+                        { icon: 'fa-display', title: 'Giao Diện Trực Quan', points: ['Thiết kế Responsive tương thích đa thiết bị', 'Trải nghiệm người dùng thân thiện, dễ thao tác'] }
+                    ]},
+                    { layout: 'conclusion', tag: 'HOÀN THÀNH', title: 'Xin Trân Trọng Cảm Ơn Quý Thầy Cô', summary: 'Đồ án đã hoàn thành đầy đủ các mục tiêu đề ra và sẵn sàng ứng dụng vào thực tiễn đời sống.', cta: 'Em xin kính nghe các câu hỏi nhận xét từ Hội đồng!' }
+                ]
+            },
+            {
+                id: 'healthcare-universe',
+                title: 'Y Tế Thông Minh & Chăm Sóc Sức Khỏe Số',
+                category: 'Y tế & Sức khỏe',
+                keywords: ['y tế', 'sức khỏe', 'bệnh viện', 'bác sĩ', 'dược phẩm', 'healthcare'],
+                description: 'Nền Xanh Ngọc Teal thanh khiết, tin cậy cùng hiệu ứng Smooth Fade.',
+                transitionClass: 'trans-fade',
+                transitionLabel: 'Smooth Fade Dissolve',
+                theme: { primary: '#134E4A', accent: '#0D9488', gradient: 'linear-gradient(135deg, #042F2E 0%, #134E4A 55%, #0D9488 100%)', softBg: '#F0FDFA' },
+                slides: [
+                    { layout: 'cover', tag: 'Y TẾ SỐ & SỨC KHỎE', title: 'HỆ THỐNG Y TẾ THÔNG MINH & CHĂM SÓC TOÀN DIỆN', subtitle: 'Ứng dụng trí tuệ nhân tạo và dữ liệu lớn trong chẩn đoán, điều trị bệnh nhân từ xa', meta: 'Hội nghị Y khoa Quốc tế • SlideHub' },
+                    { layout: 'pillars', tag: 'GIẢI PHÁP Y TẾ', title: '3 Trụ Cột Đổi Mới Ngành Y Tế', pillars: [
+                        { icon: 'fa-file-medical', title: 'Bệnh Án Điện Tử (EMR)', points: ['Số hóa 100% lịch sử khám chữa bệnh toàn quốc', 'Truy xuất thông tin tức thì, bảo mật tuyệt đối'] },
+                        { icon: 'fa-stethoscope', title: 'Khám Chữa Bệnh Từ Xa', points: ['Kết nối bác sĩ chuyên khoa đầu ngành mọi lúc', 'Giảm tải áp lực cho các bệnh viện tuyến đầu'] },
+                        { icon: 'fa-pills', title: 'Y Học Dự Phòng Thông Minh', points: ['Cảnh báo sớm nguy cơ bệnh lý dựa trên AI', 'Quản lý phác đồ điều trị cá nhân hóa cho từng bệnh nhân'] }
+                    ]},
+                    { layout: 'stats', tag: 'HIỆU QUẢ Y TẾ', title: 'Cải Thiện Rõ Rệt Chất Lượng Phục Vụ', stats: [
+                        { value: '-60%', label: 'Thời gian chờ khám bệnh', detail: 'Nhờ hệ thống đặt lịch và phân luồng tự động' },
+                        { value: '98.5%', label: 'Độ hài lòng người bệnh', detail: 'Khảo sát trên 20.000 bệnh nhân nội ngoại trú' },
+                        { value: '24/7', label: 'Theo dõi sức khỏe chủ động', detail: 'Thông qua thiết bị đeo tay thông minh kết nối' }
+                    ]},
+                    { layout: 'conclusion', tag: 'SỨ MỆNH', title: 'Vì Sức Khỏe & Hạnh Phúc Của Cộng Đồng', summary: 'Ứng dụng công nghệ tiên tiến vào y học để mang lại dịch vụ chăm sóc sức khỏe tốt nhất cho mọi người dân.', cta: 'Kính chúc Quý đại biểu sức khỏe và thành công!' }
+                ]
+            },
+            {
+                id: 'marketing-universe',
+                title: 'Chiến Lược Marketing & Thương Hiệu Đa Kênh',
+                category: 'Marketing & Sáng tạo',
+                keywords: ['marketing', 'truyền thông', 'thương hiệu', 'quảng cáo', 'digital marketing'],
+                description: 'Nền Hồng Magenta & Tím năng động cùng hiệu ứng Cinematic Curtain.',
+                transitionClass: 'trans-cinematic',
+                transitionLabel: 'Cinematic Curtain',
+                theme: { primary: '#831843', accent: '#EC4899', gradient: 'linear-gradient(135deg, #500724 0%, #831843 55%, #EC4899 100%)', softBg: '#FDF2F8' },
+                slides: [
+                    { layout: 'cover', tag: 'MARKETING PLAN', title: 'CHIẾN LƯỢC TRUYỀN THÔNG ĐA KÊNH & THƯƠNG HIỆU', subtitle: 'Chinh phục khách hàng mục tiêu thông qua nội dung sáng tạo và dữ liệu tiếp thị chính xác', meta: 'Growth Marketing Team • SlideHub' },
+                    { layout: 'agenda', tag: 'NỘI DUNG', title: 'Kế Hoạch Tiếp Thị Tổng Thể', items: [
+                        { num: '01', title: 'Phân tích chân dung khách hàng', desc: 'Thấu hiểu hành vi và điểm chạm của người tiêu dùng.' },
+                        { num: '02', title: 'Thông điệp & Định vị thương hiệu', desc: 'Tạo dấu ấn khác biệt mạnh mẽ trên thị trường.' },
+                        { num: '03', title: 'Chiến dịch đa kênh (Omnichannel)', desc: 'Phủ sóng thương hiệu trên Social Media, PR và Ads.' },
+                        { num: '04', title: 'Đo lường hiệu suất & Ngân sách', desc: 'Tối ưu hóa ROAS và chi phí trên từng chuyển đổi.' }
+                    ]},
+                    { layout: 'stats', tag: 'MỤC TIÊU CAM KẾT', title: 'Các Chỉ Số Hiệu Suất Kỳ Vọng (KPIs)', stats: [
+                        { value: '3.5M+', label: 'Lượt tiếp cận tự nhiên', detail: 'Tập trung nhóm khách hàng trẻ tuổi 18-35' },
+                        { value: '5.2%', label: 'Tỷ lệ tương tác (Engagement)', detail: 'Cao hơn 2.1 lần mức trung bình ngành' },
+                        { value: '340%', label: 'Tỷ suất hoàn vốn (ROAS)', detail: 'Tối ưu liên tục theo thời gian thực' }
+                    ]},
+                    { layout: 'conclusion', tag: 'BÙNG NỔ', title: 'Biến Sáng Tạo Thành Doanh Số Thực Tế', summary: 'Sự kết hợp hoàn hảo giữa nội dung chạm cảm xúc và dữ liệu đo lường chính xác sẽ dẫn dắt thương hiệu đến thành công.', cta: 'Cảm ơn Quý đối tác đã đồng hành!' }
+                ]
+            },
+            {
+                id: 'esg-universe',
+                title: 'Phát Triển Bền Vững, ESG & Môi Trường Xanh',
+                category: 'Môi trường & ESG',
+                keywords: ['môi trường', 'xanh', 'bền vững', 'esg', 'khí hậu', 'tái chế'],
+                description: 'Nền Xanh Lá Emerald tươi mới cùng hiệu ứng Ken Burns Pan & Zoom.',
+                transitionClass: 'trans-kenburns',
+                transitionLabel: 'Ken Burns Pan & Zoom',
+                theme: { primary: '#064E3B', accent: '#10B981', gradient: 'linear-gradient(135deg, #022C22 0%, #064E3B 55%, #10B981 100%)', softBg: '#ECFDF5' },
+                slides: [
+                    { layout: 'cover', tag: 'PHÁT TRIỂN BỀN VỮNG', title: 'HÀNH TRÌNH XANH & CHIẾN LƯỢC ESG DOANH NGHIỆP', subtitle: 'Kiến tạo tương lai bền vững thông qua giảm phát thải carbon và kinh tế tuần hoàn', meta: 'ESG Committee • SlideHub' },
+                    { layout: 'stats', tag: 'TÁC ĐỘNG MÔI TRƯỜNG', title: 'Cam Kết Hành Động Về Khí Hậu', stats: [
+                        { value: '-45%', label: 'Giảm phát thải khí nhà kính', detail: 'Chuyển đổi sang 100% năng lượng tái tạo' },
+                        { value: '90%', label: 'Vật liệu tái chế sử dụng', detail: 'Loại bỏ hoàn toàn rác thải nhựa dùng một lần' },
+                        { value: '100K', label: 'Cây xanh trồng mới', detail: 'Phủ xanh các khu vực rừng phòng hộ trọng điểm' }
+                    ]},
+                    { layout: 'pillars', tag: '3 TRỤ CỘT ESG', title: 'Tiêu Chuẩn Phát Triển Bền Vững Toàn Diện', pillars: [
+                        { icon: 'fa-leaf', title: 'Môi Trường (Environment)', points: ['Tối ưu hóa hiệu suất sử dụng năng lượng', 'Quản lý nguồn nước và chất thải đạt chuẩn quốc tế'] },
+                        { icon: 'fa-users', title: 'Xã Hội (Social)', points: ['Đảm bảo quyền lợi và an toàn lao động tuyệt đối', 'Tích cực đóng góp vào các dự án an sinh xã hội'] },
+                        { icon: 'fa-scale-balanced', title: 'Quản Trị (Governance)', points: ['Minh bạch hóa toàn bộ báo cáo kiểm toán ESG', 'Tuân thủ nghiêm ngặt quy định pháp luật quốc tế'] }
+                    ]},
+                    { layout: 'conclusion', tag: 'TƯƠNG LAI', title: 'Hành Động Hôm Nay Cho Thế Hệ Mai Sau', summary: 'Phát triển bền vững không chỉ là trách nhiệm mà còn là lợi thế cạnh tranh dài hạn của mọi doanh nghiệp.', cta: 'Chung tay vì một Việt Nam xanh sạch đẹp!' }
+                ]
+            },
+            {
+                id: 'real-estate-universe',
+                title: 'Bất Động Sản Cao Cấp & Kiến Trúc Đô Thị',
+                category: 'Bất động sản & Đô thị',
+                keywords: ['bất động sản', 'kiến trúc', 'nhà ở', 'đô thị', 'căn hộ', 'dự án'],
+                description: 'Nền Xám Than (Charcoal) đẳng cấp cùng hiệu ứng 3D Card Flip.',
+                transitionClass: 'trans-flip',
+                transitionLabel: '3D Card Flip',
+                theme: { primary: '#18181B', accent: '#3B82F6', gradient: 'linear-gradient(135deg, #09090B 0%, #18181B 55%, #2563EB 100%)', softBg: '#F4F4F5' },
+                slides: [
+                    { layout: 'cover', tag: 'DỰ ÁN BẤT ĐỘNG SẢN', title: 'KHÔNG GIAN SỐNG ĐẲNG CẤP & ĐÔ THỊ THÔNG MINH', subtitle: 'Quy hoạch đồng bộ, kiến trúc tinh tế và hệ sinh thái tiện ích đỉnh cao cho cư dân tinh hoa', meta: 'Real Estate Development • SlideHub' },
+                    { layout: 'pillars', tag: 'ĐẶC QUYỀN DỰ ÁN', title: '3 Giá Trị Độc Bản Của Dự Án', pillars: [
+                        { icon: 'fa-location-dot', title: 'Vị Trí Kim Cương', points: ['Tọa lạc tại tâm điểm giao thương trọng điểm', 'Kết nối thuận tiện đến trung tâm hành chính'] },
+                        { icon: 'fa-tree-city', title: 'Kiến Trúc Xanh Đô Thị', points: ['70% diện tích dành cho cảnh quan và mặt nước', 'Thiết kế thông minh tối ưu ánh sáng tự nhiên'] },
+                        { icon: 'fa-gem', title: 'Tiện Ích Đặc Quyền 5 Sao', points: ['Hồ bơi vô cực, sky bar và trung tâm thể thao', 'Hệ thống an ninh thông minh đa lớp 24/7'] }
+                    ]},
+                    { layout: 'stats', tag: 'QUY MÔ DỰ ÁN', title: 'Thông Số Đầu Tư Hấp Dẫn', stats: [
+                        { value: '35 Ha', label: 'Tổng diện tích quy hoạch', detail: 'Hạ tầng đồng bộ hoàn thiện cao cấp' },
+                        { value: '18%', label: 'Tăng giá trị trung bình/năm', detail: 'Hưởng lợi từ quy hoạch hạ tầng khu vực' },
+                        { value: '100%', label: 'Pháp lý sở hữu lâu dài', detail: 'Sổ hồng từng căn trao tay khách hàng' }
+                    ]},
+                    { layout: 'conclusion', tag: 'ĐẦU TƯ', title: 'Nơi Khởi Nguồn Thị Vượng & An Cư', summary: 'Sở hữu ngay bất động sản giá trị cao để đón đầu làn sóng tăng trưởng đô thị mới.', cta: 'Trân trọng kính mời Quý khách tham quan nhà mẫu!' }
+                ]
+            },
+            {
+                id: 'tourism-universe',
+                title: 'Du Lịch Khám Phá & Di Sản Văn Hóa Việt Nam',
+                category: 'Du lịch & Khám phá',
+                keywords: ['du lịch', 'khám phá', 'di sản', 'văn hóa', 'nghỉ dưỡng', 'travel'],
+                description: 'Nền Cam Ấm Terracotta rực rỡ cùng hiệu ứng Dynamic Slide In.',
+                transitionClass: 'trans-slide',
+                transitionLabel: 'Dynamic Slide In',
+                theme: { primary: '#7C2D12', accent: '#F97316', gradient: 'linear-gradient(135deg, #451A03 0%, #7C2D12 55%, #F97316 100%)', softBg: '#FFF7ED' },
+                slides: [
+                    { layout: 'cover', tag: 'XÚC TIẾN DU LỊCH', title: 'KHÁM PHÁ VẺ ĐẸP KỲ VĨ & DI SẢN VĂN HÓA BẢN ĐỊA', subtitle: 'Hành trình trải nghiệm thiên nhiên tuyệt mỹ và nền văn hóa ngàn năm đậm đà bản sắc', meta: 'Tourism Promotion Board • SlideHub' },
+                    { layout: 'pillars', tag: 'ĐIỂM ĐẾN', title: 'Trải Nghiệm Du Lịch Độc Đáo', pillars: [
+                        { icon: 'fa-mountain-sun', title: 'Thiên Nhiên Kỳ Vĩ', points: ['Hệ thống vịnh biển và núi non hùng vĩ thế giới', 'Các tuyến trekking khám phá nguyên sinh hấp dẫn'] },
+                        { icon: 'fa-landmark', title: 'Văn Hóa & Lễ Hội', points: ['Khám phá di sản UNESCO và các làng nghề truyền thống', 'Thưởng thức tinh hoa ẩm thực địa phương đặc sắc'] },
+                        { icon: 'fa-hotel', title: 'Nghỉ Dưỡng Sinh Thái', points: ['Hệ thống resort hòa mình giữa thiên nhiên', 'Dịch vụ chăm sóc tận tâm, chuyên nghiệp'] }
+                    ]},
+                    { layout: 'stats', tag: 'TĂNG TRƯỞNG', title: 'Dấu Ấn Phục Hồi Ngành Du Lịch', stats: [
+                        { value: '5.4M', label: 'Lượt khách quốc tế & nội địa', detail: 'Tăng trưởng vượt bậc 42% so với năm trước' },
+                        { value: '4.9/5', label: 'Điểm đánh giá quốc tế', detail: 'Điểm đến thân thiện và hấp dẫn hàng đầu' },
+                        { value: '+65%', label: 'Doanh thu dịch vụ du lịch', detail: 'Thời gian lưu trú trung bình tăng lên 4 ngày' }
+                    ]},
+                    { layout: 'conclusion', tag: 'CHÀO ĐÓN', title: 'Việt Nam — Điểm Đến Của Mọi Tâm Hồn Khám Phá', summary: 'Chúng tôi cam kết mang đến những hành trình du lịch an toàn, giàu cảm xúc và đáng nhớ nhất.', cta: 'Hân hạnh chào đón Quý khách đến trải nghiệm!' }
+                ]
+            }
+        ];
+
+        // Biến trạng thái
+        let currentCategory = 'all';
+        let currentSearchQuery = '';
+        let activeDeck = null;
+        let currentSlideIndex = 0;
+        let currentTransitionClass = 'trans-cube';
+        let autoPlayInterval = null;
+        let authMode = 'login';
+        let isVerticalOverviewMode = false;
+
+        // Khởi động
+        window.addEventListener('DOMContentLoaded', () => {
+            checkFirstTimeAuth();
+            renderSlideGrid(SLIDE_UNIVERSE_LIBRARY);
+            updateCategoryCounts();
+
+            window.addEventListener('scroll', () => {
+                const backBtn = document.getElementById('backToTopBtn');
+                if (window.scrollY > 350) {
+                    backBtn.classList.remove('hidden');
+                    backBtn.classList.add('flex');
+                } else {
+                    backBtn.classList.add('hidden');
+                    backBtn.classList.remove('flex');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                const modal = document.getElementById('previewModal');
+                if (!modal.classList.contains('hidden')) {
+                    if (!isVerticalOverviewMode) {
+                        if (e.key === 'ArrowRight' || e.key === ' ') {
+                            e.preventDefault();
+                            nextSlide();
+                        } else if (e.key === 'ArrowLeft') {
+                            e.preventDefault();
+                            prevSlide();
+                        }
+                    }
+                    if (e.key === 'Escape') {
+                        closePreviewModal();
+                    }
+                }
+            });
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Đăng nhập / Đăng ký 1 lần
+        function checkFirstTimeAuth() {
+            try {
+                const savedUser = localStorage.getItem('slidehub_universe_user');
+                const modal = document.getElementById('authModal');
+                if (!savedUser) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                } else {
+                    const userObj = JSON.parse(savedUser);
+                    updateUserHeaderUI(userObj);
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const loginBtn = document.getElementById('tabLoginBtn');
+            const regBtn = document.getElementById('tabRegisterBtn');
+            const nameGroup = document.getElementById('registerNameGroup');
+            const submitBtn = document.getElementById('authSubmitBtn');
+
+            if (mode === 'login') {
+                loginBtn.className = 'flex-1 py-2 text-sm font-semibold rounded-lg bg-purple-600 text-white shadow-sm transition';
+                regBtn.className = 'flex-1 py-2 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition';
+                nameGroup.classList.add('hidden');
+                submitBtn.textContent = 'Đăng nhập vào ứng dụng';
+            } else {
+                regBtn.className = 'flex-1 py-2 text-sm font-semibold rounded-lg bg-purple-600 text-white shadow-sm transition';
+                loginBtn.className = 'flex-1 py-2 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition';
+                nameGroup.classList.remove('hidden');
+                submitBtn.textContent = 'Đăng ký & Bắt đầu ngay';
+            }
+        }
+
+        function handleSocialLogin(provider) {
+            const userObj = {
+                name: provider === 'Google' ? 'Thành viên Google' : 'Thành viên Facebook',
+                provider: `Xác thực ${provider}`,
+                loginTime: new Date().toISOString()
+            };
+            completeAuthentication(userObj);
+        }
+
+        function handleEmailAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim();
+            const fullName = document.getElementById('authFullName').value.trim();
+            const displayName = fullName || email.split('@')[0] || 'Thành viên';
+
+            const userObj = {
+                name: displayName,
+                provider: authMode === 'register' ? 'Tài khoản mới' : 'Tài khoản Email',
+                loginTime: new Date().toISOString()
+            };
+            completeAuthentication(userObj);
+        }
+
+        function completeAuthentication(userObj) {
+            try {
+                localStorage.setItem('slidehub_universe_user', JSON.stringify(userObj));
+            } catch (err) {}
+            updateUserHeaderUI(userObj);
+            document.getElementById('authModal').classList.add('hidden');
+            document.getElementById('authModal').classList.remove('flex');
+            showToast(`Chào mừng ${userObj.name}! Bảo Duy và Minh Trí chúc bạn sử dụng app vui vẻ!`, 'success');
+        }
+
+        function updateUserHeaderUI(userObj) {
+            document.getElementById('userNameDisplay').textContent = userObj.name;
+            document.getElementById('userProviderDisplay').textContent = userObj.provider;
+            document.getElementById('userAvatar').textContent = userObj.name.charAt(0).toUpperCase();
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('slidehub_universe_user');
+            showToast('Đã đăng xuất! Màn hình đăng nhập lần đầu sẽ hiển thị.', 'info');
+            checkFirstTimeAuth();
+        }
+
+        // Lọc & Tìm kiếm 10,000+ Slide
+        function updateCategoryCounts() {
+            const allBtn = document.querySelector('[data-cat="all"]');
+            if (allBtn) allBtn.textContent = `Tất cả (10,000+)`;
+        }
+
+        function filterByCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.ind-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'ind-pill active px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 text-white shadow-md transition shrink-0';
+                } else {
+                    btn.className = 'ind-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-750 transition shrink-0';
+                }
+            });
+            applyFiltersAndSearch();
+        }
+
+        function quickTopic(topic) {
+            document.getElementById('searchInput').value = topic;
+            handleLiveSearch(topic);
+            document.getElementById('industries-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleSearchSubmit(e) {
+            e.preventDefault();
+            const val = document.getElementById('searchInput').value;
+            handleLiveSearch(val);
+            document.getElementById('industries-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleLiveSearch(q) {
+            currentSearchQuery = q.trim();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (currentSearchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            applyFiltersAndSearch();
+        }
+
+        function resetSearch() {
+            document.getElementById('searchInput').value = '';
+            currentSearchQuery = '';
+            currentCategory = 'all';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            document.getElementById('smartGeneratorBanner').classList.add('hidden');
+            filterByCategory('all');
+        }
+
+        function applyFiltersAndSearch() {
+            const q = currentSearchQuery.toLowerCase();
+            const banner = document.getElementById('smartGeneratorBanner');
+            const heading = document.getElementById('sectionHeading');
+            const subheading = document.getElementById('sectionSubheading');
+
+            let filtered = SLIDE_UNIVERSE_LIBRARY.filter(deck => {
+                const matchCat = currentCategory === 'all' || deck.category === currentCategory;
+                if (!matchCat) return false;
+                if (!q) return true;
+                return deck.title.toLowerCase().includes(q) || deck.description.toLowerCase().includes(q) || deck.keywords.some(k => q.includes(k));
+            });
+
+            if (q.length > 0) {
+                banner.classList.remove('hidden');
+                document.getElementById('customTopicTitle').textContent = currentSearchQuery;
+                heading.textContent = filtered.length > 0 ? `Tìm thấy ${filtered.length} mẫu trong 10,000+ biến thể cho "${currentSearchQuery}"` : `Tạo sinh tự động mẫu Slide cho "${currentSearchQuery}"`;
+                subheading.textContent = 'Mỗi bộ slide sở hữu nền đồ họa độc quyền và hiệu ứng chuyển tiếp chuyên nghiệp';
+            } else {
+                banner.classList.add('hidden');
+                heading.textContent = currentCategory === 'all' ? '10+ Lĩnh Vực Chuyên Sâu & Mẫu Nổi Bật' : `Lĩnh vực: ${currentCategory}`;
+                subheading.textContent = 'Mỗi bộ slide sở hữu bảng màu, nền đồ họa organic và hiệu ứng chuyển động riêng biệt';
+            }
+
+            renderSlideGrid(filtered);
+        }
+
+        // Tạo tự động bộ slide theo từ khóa bất kỳ
+        function buildCustomDeckForTopic(topic) {
+            const clean = topic.trim() || 'Chủ Đề Thuyết Trình';
+            const upper = clean.toUpperCase();
+            return {
+                id: 'custom-' + Date.now(),
+                title: `Bộ Slide Universe: ${clean}`,
+                category: 'Tạo theo yêu cầu',
+                keywords: [clean.toLowerCase()],
+                description: `Hệ thống 10,000+ biến thể tự động tạo sinh cho chủ đề "${clean}" với bố cục chuẩn 16:9 và hiệu ứng động mượt mà.`,
+                transitionClass: 'trans-cube',
+                transitionLabel: '3D Cube Rotate',
+                theme: { primary: '#4C1D95', accent: '#8B5CF6', gradient: 'linear-gradient(135deg, #1E1B4B 0%, #4C1D95 55%, #8B5CF6 100%)', softBg: '#F5F3FF' },
+                slides: [
+                    { layout: 'cover', tag: 'VŨ TRỤ SLIDE UNIVERSE', title: upper, subtitle: `Nghiên cứu tổng quan, giải pháp trọng tâm và định hướng phát triển toàn diện về ${clean}`, meta: 'Tạo tự động bởi SlideHub Universe' },
+                    { layout: 'agenda', tag: 'NỘI DUNG', title: `Cấu Trúc Trình Bày Về ${clean}`, items: [
+                        { num: '01', title: 'Bối cảnh & Tầm quan trọng', desc: `Lý do ${clean} đang thu hút sự quan tâm lớn trong thực tiễn.` },
+                        { num: '02', title: 'Thực trạng & Thách thức cốt lõi', desc: 'Phân tích đa chiều các yếu tố tác động và điểm cần cải thiện.' },
+                        { num: '03', title: 'Giải pháp trọng tâm & Triển khai', desc: 'Các bước hành động khoa học, rõ ràng và dễ áp dụng.' },
+                        { num: '04', title: 'Đánh giá hiệu quả & Kết luận', desc: 'Tổng hợp giá trị mang lại và định hướng tương lai.' }
+                    ]},
+                    { layout: 'pillars', tag: 'GIẢI PHÁP', title: `3 Yếu Tố Quyết Định Về ${clean}`, pillars: [
+                        { icon: 'fa-compass', title: 'Định Hướng Rõ Ràng', points: [`Xác định mục tiêu cụ thể gắn liền với ${clean}`, 'Xây dựng lộ trình từng bước khả thi'] },
+                        { icon: 'fa-gears', title: 'Triển Khai Khoa Học', points: ['Ứng dụng quy trình tối ưu và công cụ hiện đại', 'Đo lường kết quả liên tục theo thời gian thực'] },
+                        { icon: 'fa-award', title: 'Giá Trị Bền Vững', points: ['Tạo ra tác động tích cực lâu dài', 'Nâng cao năng lực cạnh tranh tổng thể'] }
+                    ]},
+                    { layout: 'stats', tag: 'CHỈ SỐ', title: 'Hiệu Quả Kỳ Vọng Khi Triển Khai', stats: [
+                        { value: '+90%', label: 'Mức độ tối ưu hiệu quả', detail: `Cải thiện rõ rệt chất lượng thực hiện ${clean}` },
+                        { value: '3.2x', label: 'Tốc độ hoàn thành mục tiêu', detail: 'Rút ngắn thời gian nhờ quy trình chuẩn' },
+                        { value: '100%', label: 'Tính ứng dụng thực tiễn', detail: 'Sẵn sàng áp dụng ngay vào đời sống' }
+                    ]},
+                    { layout: 'conclusion', tag: 'TỔNG KẾT', title: `Hoàn Thành Chuyên Đề: ${clean}`, summary: `Nắm vững bản chất và triển khai đúng phương pháp sẽ giúp khai thác tối đa tiềm năng của ${clean}.`, cta: 'Cảm ơn Quý vị đã chú ý lắng nghe!' }
+                ]
+            };
+        }
+
+        function generateAndPreviewCustomTopic() {
+            const deck = buildCustomDeckForTopic(currentSearchQuery);
+            openPreviewModal(deck);
+        }
+
+        // Render Lưới Slide
+        function renderSlideGrid(decks) {
+            const grid = document.getElementById('slideGrid');
+            if (decks.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-slate-900 rounded-2xl border border-slate-800 p-10 text-center">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto mb-3 border border-purple-500/20">
+                            <i class="fa-solid fa-meteor text-2xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-white text-lg">Không tìm thấy mẫu khớp chính xác</h3>
+                        <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">Hãy bấm nút <strong>"Xem & Tải Bộ Slide Này"</strong> ở khung phía trên để hệ thống Universe AI tự động tạo sinh bộ slide đúng chủ đề của bạn!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = decks.map(deck => {
+                const cover = deck.slides[0];
+                return `
+                    <article class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden flex flex-col universe-card group">
+                        <div onclick="openPreviewById('${deck.id}')" class="aspect-video relative p-5 flex flex-col justify-between cursor-pointer overflow-hidden border-b border-slate-800" style="background: ${deck.theme.gradient};">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/10 pointer-events-none"></div>
+                            <div class="flex items-center justify-between gap-2 relative z-10">
+                                <span class="px-2.5 py-0.5 rounded-md bg-white/15 backdrop-blur-sm text-white text-[10px] font-bold tracking-wider uppercase truncate">
+                                    ${deck.category}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-black/40 text-white text-[10px] font-semibold shrink-0">
+                                    ${deck.slides.length} Slides
+                                </span>
+                            </div>
+
+                            <div class="relative z-10 my-auto py-2">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-purple-200 mb-1">${cover.tag}</p>
+                                <h4 class="font-display font-bold text-white text-sm sm:text-base leading-snug line-clamp-2">
+                                    ${cover.title}
+                                </h4>
+                            </div>
+
+                            <div class="flex items-center justify-between text-[11px] text-white/90 relative z-10">
+                                <span class="inline-flex items-center gap-1 bg-black/30 px-2 py-0.5 rounded-md">
+                                    <i class="fa-solid fa-film text-[10px]"></i> ${deck.transitionLabel}
+                                </span>
+                                <span class="font-semibold group-hover:translate-x-1 transition-transform">Xem <i class="fa-solid fa-arrow-right ml-0.5"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 onclick="openPreviewById('${deck.id}')" class="font-display font-bold text-white text-base hover:text-purple-400 cursor-pointer transition line-clamp-1">
+                                    ${deck.title}
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
+                                    ${deck.description}
+                                </p>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-slate-800 flex items-center gap-2.5">
+                                <button onclick="openPreviewById('${deck.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-750 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition border border-slate-700">
+                                    <i class="fa-solid fa-play text-purple-400"></i>
+                                    <span>Xem & Lướt</span>
+                                </button>
+                                <button onclick="directDownloadById('${deck.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-purple-600/30 transition">
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>Tải PPTX</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Thử nghiệm 8 hiệu ứng trên trang chủ
+        function demoMotionEffect(animClass, title, gradientBg) {
+            const stage = document.getElementById('motionDemoStage');
+            const titleEl = document.getElementById('motionDemoTitle');
+            if (!stage || !titleEl) return;
+
+            titleEl.textContent = title;
+            stage.style.background = gradientBg;
+            stage.className = `w-full h-full p-8 sm:p-12 flex flex-col justify-between text-white ${animClass}`;
+
+            const items = stage.querySelectorAll('[class*="anim-item-"]');
+            items.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight;
+                el.style.animation = '';
+            });
+        }
+
+        // Trình xem trước Modal
+        function openPreviewById(deckId) {
+            let found = SLIDE_UNIVERSE_LIBRARY.find(d => d.id === deckId);
+            if (!found) {
+                found = buildCustomDeckForTopic(deckId);
+            }
+            if (found) openPreviewModal(found);
+        }
+
+        function openPreviewModal(deck) {
+            activeDeck = deck;
+            currentSlideIndex = 0;
+            currentTransitionClass = deck.transitionClass || 'trans-cube';
+            isVerticalOverviewMode = false;
+
+            document.getElementById('previewDeckTitle').textContent = deck.title;
+            document.getElementById('totalSlidesNum').textContent = deck.slides.length;
+            document.getElementById('transitionSelector').value = currentTransitionClass;
+
+            updateViewModeUI();
+
+            const modal = document.getElementById('previewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            renderThumbnailsBar();
+            renderCurrentSlideStage();
+            renderVerticalAllSlides();
+        }
+
+        function closePreviewModal() {
+            stopAutoPlay();
+            document.getElementById('previewModal').classList.add('hidden');
+            document.getElementById('previewModal').classList.remove('flex');
+        }
+
+        function togglePreviewViewMode() {
+            isVerticalOverviewMode = !isVerticalOverviewMode;
+            if (isVerticalOverviewMode) stopAutoPlay();
+            updateViewModeUI();
+        }
+
+        function updateViewModeUI() {
+            const single = document.getElementById('singleSlideStageWrapper');
+            const vert = document.getElementById('verticalScrollAllWrapper');
+            const bottom = document.getElementById('previewBottomBar');
+            const modeText = document.getElementById('viewModeText');
+            const modeIcon = document.getElementById('viewModeIcon');
+
+            if (isVerticalOverviewMode) {
+                single.classList.add('hidden');
+                vert.classList.remove('hidden');
+                bottom.classList.add('hidden');
+                modeText.textContent = 'Trình chiếu từng trang';
+                modeIcon.className = 'fa-solid fa-desktop';
+            } else {
+                single.classList.remove('hidden');
+                vert.classList.add('hidden');
+                bottom.classList.remove('hidden');
+                modeText.textContent = 'Lướt dọc xem tất cả';
+                modeIcon.className = 'fa-solid fa-arrows-up-down';
+            }
+        }
+
+        function changeTransitionMode(val) {
+            currentTransitionClass = val;
+            if (isVerticalOverviewMode) {
+                isVerticalOverviewMode = false;
+                updateViewModeUI();
+            }
+            renderCurrentSlideStage();
+        }
+
+        function prevSlide() {
+            if (!activeDeck) return;
+            currentSlideIndex = (currentSlideIndex - 1 + activeDeck.slides.length) % activeDeck.slides.length;
+            renderCurrentSlideStage();
+        }
+
+        function nextSlide() {
+            if (!activeDeck) return;
+            currentSlideIndex = (currentSlideIndex + 1) % activeDeck.slides.length;
+            renderCurrentSlideStage();
+        }
+
+        function goToSlide(idx) {
+            if (!activeDeck) return;
+            currentSlideIndex = idx;
+            if (isVerticalOverviewMode) {
+                isVerticalOverviewMode = false;
+                updateViewModeUI();
+            }
+            renderCurrentSlideStage();
+        }
+
+        function toggleAutoPlay() {
+            if (autoPlayInterval) {
+                stopAutoPlay();
+            } else {
+                if (isVerticalOverviewMode) {
+                    isVerticalOverviewMode = false;
+                    updateViewModeUI();
+                }
+                autoPlayInterval = setInterval(() => nextSlide(), 3600);
+                document.getElementById('autoPlayIcon').className = 'fa-solid fa-pause text-amber-400';
+                document.getElementById('autoPlayText').textContent = 'Đang chiếu';
+                showToast('Đã bật tự động chuyển slide mỗi 3.6 giây', 'info');
+            }
+        }
+
+        function stopAutoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+            }
+            const icon = document.getElementById('autoPlayIcon');
+            const text = document.getElementById('autoPlayText');
+            if (icon) icon.className = 'fa-solid fa-play text-emerald-400';
+            if (text) text.textContent = 'Tự chiếu';
+        }
+
+        function renderThumbnailsBar() {
+            const bar = document.getElementById('slideThumbnailsBar');
+            bar.innerHTML = activeDeck.slides.map((s, idx) => `
+                <button onclick="goToSlide(${idx})" id="thumb-btn-${idx}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition shrink-0 ${idx === currentSlideIndex ? 'bg-purple-600 text-white border-purple-500' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-750'}">
+                    ${idx + 1}. ${s.tag.slice(0, 16)}
+                </button>
+            `).join('');
+        }
+
+        // Tạo HTML cho 1 slide
+        function generateSlideHTML(deck, slideIndex, animClass) {
+            const slide = deck.slides[slideIndex];
+            const theme = deck.theme;
+
+            if (slide.layout === 'cover') {
+                return `
+                    <div class="w-full h-full p-8 sm:p-14 flex flex-col justify-between relative text-white ${animClass}" style="background: ${theme.gradient};">
+                        <div class="anim-item-1 flex items-center justify-between">
+                            <span class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] sm:text-xs font-bold tracking-widest uppercase border border-white/20">
+                                ${slide.tag}
+                            </span>
+                            <span class="text-xs font-medium text-purple-200">SlideHub Universe 10,000+</span>
+                        </div>
+                        <div class="my-auto max-w-3xl">
+                            <h1 class="anim-item-2 font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                                ${slide.title}
+                            </h1>
+                            <p class="anim-item-3 mt-3 sm:mt-4 text-xs sm:text-lg text-slate-200 leading-relaxed">
+                                ${slide.subtitle}
+                            </p>
+                        </div>
+                        <div class="anim-item-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-slate-300">
+                            <span>${slide.meta}</span>
+                            <span>01 / 0${deck.slides.length}</span>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'agenda') {
+                return `
+                    <div class="w-full h-full p-6 sm:p-12 bg-slate-900 text-white flex flex-col justify-between ${animClass}">
+                        <div class="anim-item-1">
+                            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">${slide.tag}</span>
+                            <h2 class="font-display text-xl sm:text-3xl font-extrabold mt-2 text-white">${slide.title}</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-auto py-2">
+                            ${slide.items.map((it, i) => `
+                                <div class="anim-item-${(i%4)+1} p-4 rounded-xl border border-slate-800 bg-slate-800/80 flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-purple-600 text-white font-display font-bold text-xs flex items-center justify-center shrink-0 shadow-md">
+                                        ${it.num}
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-white text-xs sm:text-sm">${it.title}</h3>
+                                        <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${it.desc}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-800 pt-2">
+                            <span>${deck.title}</span>
+                            <span>Trang ${slideIndex + 1} / ${deck.slides.length}</span>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'stats') {
+                return `
+                    <div class="w-full h-full p-6 sm:p-12 bg-slate-900 text-white flex flex-col justify-between ${animClass}">
+                        <div class="anim-item-1 text-center max-w-2xl mx-auto">
+                            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">${slide.tag}</span>
+                            <h2 class="font-display text-xl sm:text-3xl font-extrabold mt-2 text-white">${slide.title}</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto py-3">
+                            ${slide.stats.map((st, i) => `
+                                <div class="anim-item-${i+2} p-5 rounded-2xl border border-slate-800 text-center bg-slate-800/70">
+                                    <div class="font-display text-3xl sm:text-4xl font-extrabold text-purple-400">${st.value}</div>
+                                    <h4 class="font-display font-bold text-white text-sm sm:text-base mt-2">${st.label}</h4>
+                                    <p class="text-[11px] text-slate-400 mt-1">${st.detail}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-800 pt-2">
+                            <span>${deck.title}</span>
+                            <span>Trang ${slideIndex + 1} / ${deck.slides.length}</span>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'pillars') {
+                return `
+                    <div class="w-full h-full p-6 sm:p-12 bg-slate-900 text-white flex flex-col justify-between ${animClass}">
+                        <div class="anim-item-1">
+                            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">${slide.tag}</span>
+                            <h2 class="font-display text-xl sm:text-3xl font-extrabold mt-2 text-white">${slide.title}</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto py-2">
+                            ${slide.pillars.map((pil, i) => `
+                                <div class="anim-item-${i+2} p-4 sm:p-5 rounded-2xl border border-slate-800 bg-slate-800/80 flex flex-col">
+                                    <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center mb-3 shadow-md">
+                                        <i class="fa-solid ${pil.icon}"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-white text-sm mb-2">${pil.title}</h3>
+                                    <ul class="space-y-1.5 text-[11px] text-slate-300 flex-1">
+                                        ${pil.points.map(pt => `<li class="flex items-start gap-1.5"><i class="fa-solid fa-circle-check mt-0.5 text-purple-400 text-[10px]"></i><span>${pt}</span></li>`).join('')}
+                                    </ul>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-800 pt-2">
+                            <span>${deck.title}</span>
+                            <span>Trang ${slideIndex + 1} / ${deck.slides.length}</span>
+                        </div>
+                    </div>
+                `;
+            } else if (slide.layout === 'conclusion') {
+                return `
+                    <div class="w-full h-full p-8 sm:p-14 flex flex-col justify-center items-center text-center text-white relative ${animClass}" style="background: ${theme.gradient};">
+                        <span class="anim-item-1 px-3.5 py-1 rounded-full bg-white/15 text-xs font-bold tracking-widest uppercase border border-white/20">
+                            ${slide.tag}
+                        </span>
+                        <h2 class="anim-item-2 font-display text-2xl sm:text-4xl font-extrabold mt-4 max-w-3xl leading-tight">
+                            ${slide.title}
+                        </h2>
+                        <p class="anim-item-3 mt-4 text-xs sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+                            ${slide.summary}
+                        </p>
+                        <div class="anim-item-4 mt-6 px-6 py-3 rounded-xl bg-white text-slate-900 font-display font-bold text-sm shadow-xl">
+                            ${slide.cta}
+                        </div>
+                    </div>
+                `;
+            }
+            return '';
+        }
+
+        function renderCurrentSlideStage() {
+            const stage = document.getElementById('slideStageContainer');
+            document.getElementById('currentSlideNum').textContent = currentSlideIndex + 1;
+
+            activeDeck.slides.forEach((_, idx) => {
+                const btn = document.getElementById(`thumb-btn-${idx}`);
+                if (btn) {
+                    btn.className = idx === currentSlideIndex
+                        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition shrink-0 bg-purple-600 text-white border-purple-500'
+                        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border transition shrink-0 bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-750';
+                }
+            });
+
+            stage.innerHTML = generateSlideHTML(activeDeck, currentSlideIndex, currentTransitionClass);
+        }
+
+        function renderVerticalAllSlides() {
+            const list = document.getElementById('verticalSlidesList');
+            if (!list || !activeDeck) return;
+
+            list.innerHTML = activeDeck.slides.map((s, idx) => `
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+                        <span class="font-semibold text-white">Trang ${idx + 1} / ${activeDeck.slides.length} — ${s.tag}</span>
+                        <button onclick="goToSlide(${idx})" class="text-purple-400 hover:text-purple-300 font-semibold">
+                            Phóng to trang này <i class="fa-solid fa-expand ml-1"></i>
+                        </button>
+                    </div>
+                    <div onclick="goToSlide(${idx})" class="w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-slate-800 cursor-pointer hover:border-purple-500 transition bg-slate-900">
+                        ${generateSlideHTML(activeDeck, idx, '')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Xuất tệp .pptx thực tế
+        function directDownloadById(deckId) {
+            let found = SLIDE_UNIVERSE_LIBRARY.find(d => d.id === deckId);
+            if (!found) found = buildCustomDeckForTopic(deckId);
+            if (found) exportDeckToPptx(found);
+        }
+
+        function downloadCurrentDeckPptx() {
+            if (activeDeck) exportDeckToPptx(activeDeck);
+        }
+
+        function exportDeckToPptx(deck) {
+            try {
+                if (typeof PptxGenJS === 'undefined') {
+                    showToast('Đang tải thư viện xuất PowerPoint, vui lòng thử lại sau giây lát!', 'error');
+                    return;
+                }
+
+                showToast(`Đang tạo tệp PowerPoint "${deck.title}.pptx"...`, 'info');
+
+                const pptx = new PptxGenJS();
+                pptx.layout = 'LAYOUT_WIDE';
+                pptx.author = 'SlideHub Universe - Bảo Duy & Minh Trí';
+                pptx.title = deck.title;
+
+                deck.slides.forEach((s, index) => {
+                    const slide = pptx.addSlide();
+                    slide.background = { color: '0F172A' };
+
+                    if (s.layout === 'cover') {
+                        slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.35, h: 7.5, fill: { color: '8B5CF6' } });
+                        slide.addText(s.tag, { x: 1.0, y: 1.2, w: 11, h: 0.5, fontSize: 13, bold: true, color: 'C084FC', fontFace: 'Arial' });
+                        slide.addText(s.title, { x: 1.0, y: 2.0, w: 11.2, h: 2.2, fontSize: 32, bold: true, color: 'FFFFFF', fontFace: 'Arial', valign: 'top' });
+                        slide.addText(s.subtitle, { x: 1.0, y: 4.3, w: 10.5, h: 1.2, fontSize: 16, color: '94A3B8', fontFace: 'Arial', valign: 'top' });
+                        slide.addText(s.meta, { x: 1.0, y: 6.4, w: 11, h: 0.5, fontSize: 12, color: '64748B', fontFace: 'Arial' });
+                    } else if (s.layout === 'agenda') {
+                        slide.addText(s.tag, { x: 0.8, y: 0.6, w: 11, h: 0.4, fontSize: 11, bold: true, color: 'C084FC', fontFace: 'Arial' });
+                        slide.addText(s.title, { x: 0.8, y: 1.0, w: 11.5, h: 0.7, fontSize: 24, bold: true, color: 'FFFFFF', fontFace: 'Arial' });
+
+                        s.items.forEach((item, idx) => {
+                            const col = idx % 2;
+                            const row = Math.floor(idx / 2);
+                            const boxX = 0.8 + col * 6.0;
+                            const boxY = 2.0 + row * 2.3;
+
+                            slide.addShape(pptx.ShapeType.roundRect, { x: boxX, y: boxY, w: 5.6, h: 1.95, fill: { color: '1E293B' }, line: { color: '334155', width: 1 }, rectRadius: 0.1 });
+                            slide.addText(item.num, { x: boxX + 0.25, y: boxY + 0.25, w: 0.7, h: 0.5, fontSize: 16, bold: true, color: 'C084FC', fontFace: 'Arial' });
+                            slide.addText(item.title, { x: boxX + 1.0, y: boxY + 0.22, w: 4.3, h: 0.55, fontSize: 14, bold: true, color: 'FFFFFF', fontFace: 'Arial' });
+                            slide.addText(item.desc, { x: boxX + 1.0, y: boxY + 0.82, w: 4.3, h: 0.9, fontSize: 12, color: '94A3B8', fontFace: 'Arial', valign: 'top' });
+                        });
+                    } else if (s.layout === 'stats') {
+                        slide.addText(s.tag, { x: 0.8, y: 0.6, w: 11.7, h: 0.4, fontSize: 11, bold: true, color: 'C084FC', align: 'center', fontFace: 'Arial' });
+                        slide.addText(s.title, { x: 0.8, y: 1.05, w: 11.7, h: 0.7, fontSize: 24, bold: true, color: 'FFFFFF', align: 'center', fontFace: 'Arial' });
+
+                        s.stats.forEach((st, idx) => {
+                            const boxX = 0.8 + idx * 4.0;
+                            slide.addShape(pptx.ShapeType.roundRect, { x: boxX, y: 2.2, w: 3.7, h: 3.8, fill: { color: '1E293B' }, line: { color: '334155', width: 1 }, rectRadius: 0.12 });
+                            slide.addText(st.value, { x: boxX + 0.2, y: 2.6, w: 3.3, h: 1.1, fontSize: 36, bold: true, color: 'C084FC', align: 'center', fontFace: 'Arial' });
+                            slide.addText(st.label, { x: boxX + 0.2, y: 3.85, w: 3.3, h: 0.6, fontSize: 15, bold: true, color: 'FFFFFF', align: 'center', fontFace: 'Arial' });
+                            slide.addText(st.detail, { x: boxX + 0.25, y: 4.55, w: 3.2, h: 1.1, fontSize: 12, color: '94A3B8', align: 'center', fontFace: 'Arial', valign: 'top' });
+                        });
+                    } else if (s.layout === 'pillars') {
+                        slide.addText(s.tag, { x: 0.8, y: 0.6, w: 11.7, h: 0.4, fontSize: 11, bold: true, color: 'C084FC', fontFace: 'Arial' });
+                        slide.addText(s.title, { x: 0.8, y: 1.0, w: 11.7, h: 0.7, fontSize: 24, bold: true, color: 'FFFFFF', fontFace: 'Arial' });
+
+                        s.pillars.forEach((pil, idx) => {
+                            const boxX = 0.8 + idx * 4.0;
+                            slide.addShape(pptx.ShapeType.roundRect, { x: boxX, y: 2.0, w: 3.7, h: 4.4, fill: { color: '1E293B' }, line: { color: '334155', width: 1 }, rectRadius: 0.12 });
+                            slide.addText(pil.title, { x: boxX + 0.25, y: 2.3, w: 3.2, h: 0.7, fontSize: 15, bold: true, color: 'FFFFFF', fontFace: 'Arial' });
+                            const bulletText = pil.points.map(p => `• ${p}`).join('\n\n');
+                            slide.addText(bulletText, { x: boxX + 0.25, y: 3.2, w: 3.2, h: 2.8, fontSize: 12, color: '94A3B8', fontFace: 'Arial', valign: 'top' });
+                        });
+                    } else if (s.layout === 'conclusion') {
+                        slide.addText(s.tag, { x: 1.0, y: 1.3, w: 11.3, h: 0.5, fontSize: 12, bold: true, color: 'C084FC', align: 'center', fontFace: 'Arial' });
+                        slide.addText(s.title, { x: 1.0, y: 2.0, w: 11.3, h: 1.4, fontSize: 28, bold: true, color: 'FFFFFF', align: 'center', fontFace: 'Arial' });
+                        slide.addText(s.summary, { x: 1.8, y: 3.6, w: 9.7, h: 1.5, fontSize: 15, color: '94A3B8', align: 'center', fontFace: 'Arial' });
+                        slide.addText(s.cta, { x: 2.5, y: 5.4, w: 8.3, h: 0.7, fontSize: 16, bold: true, color: 'FFFFFF', align: 'center', fontFace: 'Arial' });
+                    }
+
+                    if (s.layout !== 'cover' && s.layout !== 'conclusion') {
+                        slide.addText(`${deck.title}  |  Trang ${index + 1}/${deck.slides.length}`, { x: 0.8, y: 6.95, w: 11.7, h: 0.35, fontSize: 10, color: '64748B', align: 'right', fontFace: 'Arial' });
+                    }
+                });
+
+                const safeName = deck.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9\s-]/g, '').trim().replace(/\s+/g, '_');
+                pptx.writeFile({ fileName: `${safeName || 'SlideHub_Universe'}.pptx` }).then(() => {
+                    showToast('Tải tệp PowerPoint (.pptx) về máy thành công!', 'success');
+                }).catch(err => {
+                    showToast('Có lỗi xuất file. LHCV: 0979486810', 'error');
+                });
+            } catch (err) {
+                showToast('Hỗ trợ lỗi app LHCV: 0979486810', 'error');
+            }
+        }
+
+        // Hỗ trợ & Toast
+        function copySupportPhone() {
+            const temp = document.createElement('input');
+            temp.value = '0979486810';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Đã sao chép SĐT hỗ trợ lỗi app LHCV: 0979486810', 'success');
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            let bg = 'bg-slate-900 text-white border-slate-700';
+            let icon = 'fa-circle-info text-purple-400';
+            if (type === 'success') {
+                bg = 'bg-emerald-950 text-emerald-50 border-emerald-800';
+                icon = 'fa-circle-check text-emerald-400';
+            } else if (type === 'error') {
+                bg = 'bg-rose-950 text-rose-50 border-rose-800';
+                icon = 'fa-triangle-exclamation text-rose-400';
+            }
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium max-w-sm ${bg}`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base shrink-0"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3600);
+        }
+    </script>
+</body>
+</html>
